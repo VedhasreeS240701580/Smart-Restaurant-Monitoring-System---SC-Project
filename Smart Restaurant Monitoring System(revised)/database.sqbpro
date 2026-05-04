@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="database.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1628"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="tables" custom_title="0" dock_id="2" table="4,6:maintables"/><dock_state state="000000ff00000000fd00000001000000020000043c000002b6fc0100000002fb000000160064006f0063006b00420072006f007700730065003101000000000000043c0000000000000000fb000000160064006f0063006b00420072006f007700730065003201000000000000043c0000011e00ffffff0000043c0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="menu" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="163"/><column index="3" value="46"/><column index="4" value="57"/><column index="5" value="58"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="order_items" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="174"/><column index="3" value="174"/><column index="4" value="189"/><column index="5" value="215"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="orders" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="56"/><column index="3" value="300"/><column index="4" value="341"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="payments" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="58"/><column index="3" value="51"/><column index="4" value="106"/><column index="5" value="250"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="sqlite_sequence" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="54"/><column index="2" value="29"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="tables" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="51"/><column index="3" value="78"/><column index="4" value="54"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1">-- =============================
+-- RESET DATABASE
+-- =============================
+PRAGMA foreign_keys = OFF;
+
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS payments;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS menu;
+DROP TABLE IF EXISTS tables;
+
+DELETE FROM sqlite_sequence;
+
+PRAGMA foreign_keys = ON;
+
+-- =============================
+-- TABLES
+-- =============================
+CREATE TABLE tables (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    number INTEGER NOT NULL UNIQUE,
+    status TEXT NOT NULL DEFAULT 'available',
+    capacity INTEGER DEFAULT 2
+);
+
+CREATE TABLE menu (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    price REAL NOT NULL,
+    category TEXT,
+    available INTEGER DEFAULT 1
+);
+
+CREATE TABLE orders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    table_id INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (table_id) REFERENCES tables(id) ON DELETE CASCADE
+);
+
+CREATE TABLE order_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    price REAL NOT NULL,
+    quantity INTEGER DEFAULT 1,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+);
+
+CREATE TABLE payments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL,
+    amount REAL NOT NULL,
+    payment_method TEXT,
+    paid_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+);
+
+-- =============================
+-- INSERT TABLE DATA
+-- =============================
+INSERT INTO tables (number, status, capacity) VALUES (1, 'available', 2);
+INSERT INTO tables (number, status, capacity) VALUES (2, 'available', 2);
+INSERT INTO tables (number, status, capacity) VALUES (3, 'available', 2);
+INSERT INTO tables (number, status, capacity) VALUES (4, 'available', 2);
+INSERT INTO tables (number, status, capacity) VALUES (5, 'available', 4);
+INSERT INTO tables (number, status, capacity) VALUES (6, 'available', 4);
+INSERT INTO tables (number, status, capacity) VALUES (7, 'available', 4);
+INSERT INTO tables (number, status, capacity) VALUES (8, 'available', 4);
+INSERT INTO tables (number, status, capacity) VALUES (9, 'available', 6);
+INSERT INTO tables (number, status, capacity) VALUES (10, 'available', 6);
+INSERT INTO tables (number, status, capacity) VALUES (11, 'available', 6);
+INSERT INTO tables (number, status, capacity) VALUES (12, 'available', 6);
+INSERT INTO tables (number, status, capacity) VALUES (13, 'available', 8);
+INSERT INTO tables (number, status, capacity) VALUES (14, 'available', 8);
+INSERT INTO tables (number, status, capacity) VALUES (15, 'available', 10);
+INSERT INTO tables (number, status, capacity) VALUES (16, 'available', 12);
+
+-- =============================
+-- INSERT MENU DATA
+-- =============================
+
+-- Starters
+INSERT INTO menu (name, price, category) VALUES ('Masala Dosa', 89, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Idli Sambar', 69, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Vada Sambar', 59, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Paneer Tikka', 149, 'Starters');
+
+-- Mains
+INSERT INTO menu (name, price, category) VALUES ('Paneer Butter Masala', 179, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Dal Tadka', 129, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Veg Biryani', 159, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Chicken Biryani', 199, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Veg Fried Rice', 139, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Butter Chicken', 219, 'Mains');
+
+-- Breads
+INSERT INTO menu (name, price, category) VALUES ('Butter Naan', 39, 'Breads');
+INSERT INTO menu (name, price, category) VALUES ('Tandoori Roti', 29, 'Breads');
+INSERT INTO menu (name, price, category) VALUES ('Garlic Naan', 49, 'Breads');
+
+-- Desserts
+INSERT INTO menu (name, price, category) VALUES ('Gulab Jamun', 49, 'Desserts');
+INSERT INTO menu (name, price, category) VALUES ('Rasmalai', 69, 'Desserts');
+
+-- Drinks
+INSERT INTO menu (name, price, category) VALUES ('Mango Lassi', 59, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Cold Coffee', 79, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Fresh Lime Soda', 49, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Masala Chai', 29, 'Drinks');
+
+-- Additional Starters
+INSERT INTO menu (name, price, category) VALUES ('Truffle Fries', 250, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Bruschetta', 280, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Crispy Calamari', 350, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Spring Rolls', 120, 'Starters');
+INSERT INTO menu (name, price, category) VALUES ('Soup of the Day', 99, 'Starters');
+
+-- Additional Mains
+INSERT INTO menu (name, price, category) VALUES ('Wagyu Burger', 650, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Mushroom Risotto', 550, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Grilled Salmon', 850, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Margherita Pizza', 400, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Chicken Tikka Masala', 280, 'Mains');
+INSERT INTO menu (name, price, category) VALUES ('Palak Paneer', 199, 'Mains');
+
+-- Additional Desserts
+INSERT INTO menu (name, price, category) VALUES ('Tiramisu', 350, 'Desserts');
+INSERT INTO menu (name, price, category) VALUES ('Chocolate Lava Cake', 280, 'Desserts');
+INSERT INTO menu (name, price, category) VALUES ('New York Cheesecake', 380, 'Desserts');
+INSERT INTO menu (name, price, category) VALUES ('Kulfi', 99, 'Desserts');
+
+-- Additional Drinks
+INSERT INTO menu (name, price, category) VALUES ('Craft Mojito', 320, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Iced Latte', 220, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Fresh Orange Juice', 150, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Virgin Pina Colada', 180, 'Drinks');
+INSERT INTO menu (name, price, category) VALUES ('Rose Sharbat', 89, 'Drinks');</sql><current_tab id="0"/></tab_sql></sqlb_project>

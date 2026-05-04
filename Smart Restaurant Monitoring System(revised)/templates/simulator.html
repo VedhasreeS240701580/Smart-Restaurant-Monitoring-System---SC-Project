@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartResto | Interactive Live Simulator</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='simulator.css') }}">
+</head>
+
+<body>
+
+    <!-- App Container -->
+    <div class="app-container">
+
+        <!-- Sidebar Navigation / Role Switcher -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="ph-fill ph-circles-four"></i>
+                <span>SmartResto Demo</span>
+            </div>
+
+            <div class="role-switcher">
+                <h4 class="sidebar-heading">Switch Role View</h4>
+
+                <button class="role-btn active" data-view="kiosk">
+                    <i class="ph-fill ph-user-circle"></i>
+                    Customer Kiosk
+                    <span class="step-indicator">1</span>
+                </button>
+
+                <button class="role-btn" data-view="tablet">
+                    <i class="ph-fill ph-device-tablet"></i>
+                    Customer Tablet
+                    <span class="step-indicator">2</span>
+                </button>
+
+                <button class="role-btn" data-view="chef">
+                    <i class="ph-fill ph-cooking-pot"></i>
+                    Chef KDS
+                    <span class="badge" id="chef-badge" style="display:none;">0</span>
+                    <span class="step-indicator">3</span>
+                </button>
+
+                <button class="role-btn" data-view="server">
+                    <i class="ph-fill ph-bell-ringing"></i>
+                    Server Alerts
+                    <span class="badge" id="server-badge" style="display:none;">0</span>
+                    <span class="step-indicator">4</span>
+                </button>
+
+                <button class="role-btn" data-view="cleaner">
+                    <i class="ph-fill ph-broom"></i>
+                    Cleaner Log
+                    <span class="badge" id="cleaner-badge" style="display:none;">0</span>
+                    <span class="step-indicator">5</span>
+                </button>
+
+                <!-- NEW: ADMIN DASHBOARD -->
+                <button class="role-btn" data-view="admin" style="margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); border-radius: 0;">
+                    <i class="ph-fill ph-chart-line-up"></i>
+                    Admin Dashboard
+                    <span class="badge" id="admin-badge" style="display:none; background:var(--accent-blue);">0</span>
+                </button>
+            </div>
+
+            <div class="bottom-links">
+                <a href="/" class="back-link"><i class="ph ph-arrow-left"></i> Back to Website</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2 id="current-view-title">Customer Entry Kiosk</h2>
+
+                <div class="notification-center">
+                    <div id="toast-container"></div>
+                </div>
+            </header>
+
+            <div class="view-container">
+
+                <!-- VIEW 1: KIOSK (Customer arrives) -->
+                <div id="view-kiosk" class="view-panel active">
+                    <div class="card kiosk-card">
+                        <h3>Welcome to The Grand Dine</h3>
+                        <p class="text-muted">Please enter your party size to find an available table.</p>
+
+                        <div class="input-group">
+                            <label>How many members?</label>
+                            <input type="number" id="member-count" min="1" max="12" value="2">
+                            <button class="btn btn-primary w-full mt-4" id="find-tables-btn">Find Tables</button>
+                        </div>
+
+                        <div id="table-results" class="mt-6" style="display: none;">
+                            <h4 class="mb-4">Available Tables for <span id="display-member-count">2</span></h4>
+                            <div class="tables-grid" id="tables-grid-kiosk">
+                                <!-- Tables rendered here via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: TABLET (Customer inside) -->
+                <div id="view-tablet" class="view-panel">
+                    <div class="tablet-frame">
+                        <div class="tablet-header">
+                            <div>
+                                <h3 id="tablet-table-display">Table --</h3>
+                                <p class="text-muted text-sm">Tap items to add to your order</p>
+                            </div>
+                            <div class="order-status-badge" id="customer-status-badge">Browsing Menu</div>
+                        </div>
+
+                        <div class="tablet-body">
+                            <div class="menu-area" id="menu-area">
+                                <!-- Menu items rendered via JS -->
+                            </div>
+
+                            <div class="cart-area">
+                                <h4>Your Order</h4>
+                                <div id="cart-items" class="cart-items-list">
+                                    <p class="empty-cart">Cart is empty</p>
+                                </div>
+
+                                <div class="cart-summary">
+
+                                    <div class="total-row">
+                                        <span>Total:</span>
+                                        <span id="cart-total">₹0.00</span>
+                                    </div>
+                                    <button class="btn btn-primary w-full mt-4" id="send-kitchen-btn" disabled>
+                                        Send to Kitchen <i class="ph-bold ph-paper-plane-right"></i>
+                                    </button>
+
+                                    <div id="post-delivery-actions"
+                                        style="display: none; gap: 10px; margin-top: 10px; flex-direction: column;">
+                                        <button class="btn btn-secondary w-full" id="order-again-btn">
+                                            Order More Items <i class="ph-bold ph-plus"></i>
+                                        </button>
+                                        <button class="btn btn-success w-full" id="generate-bill-btn">
+                                            Generate Bill <i class="ph-bold ph-receipt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- CHECKOUT PANE (Hidden by default) -->
+                                <div id="checkout-pane"
+                                    style="display: none; padding: 1.5rem; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: white;">
+                                    <h3 class="mb-4">Complete Payment</h3>
+                                    <div class="qr-box">
+                                        <i class="ph-bold ph-qr-code"
+                                            style="font-size: 8rem; color: var(--navy-dark);"></i>
+                                    </div>
+                                    <div class="text-center mt-4 mb-6">
+                                        <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Amount to Pay</p>
+                                        <h2 id="checkout-total" style="font-size: 2.5rem; color: var(--success-green); margin-top: 0.25rem;">₹0.00</h2>
+                                    </div>
+                                    <p class="text-muted text-center mb-6 text-sm">Scan with GPay, PhonePe, or any UPI
+                                        app to pay.</p>
+
+                                    <button class="btn btn-primary w-full" id="sim-pay-btn">Simulate GPay
+                                        Payment</button>
+                                </div>
+
+                                <!-- RECEIPT PANE (Hidden by default) -->
+                                <div id="receipt-pane"
+                                    style="display: none; padding: 1.5rem; flex-direction: column; background: white; height: 100%;">
+                                    <div class="text-center mb-6">
+                                        <i class="ph-fill ph-check-circle text-green" style="font-size: 4rem;"></i>
+                                        <h3 class="mt-2">Payment Successful!</h3>
+                                    </div>
+
+                                    <div id="receipt-options">
+                                        <label style="font-weight: 500; font-size: 0.9rem;">Mobile Number for Digital
+                                            Receipt:</label>
+                                        <input type="tel" id="receipt-phone" placeholder="Enter 10-digit number"
+                                            class="w-full mt-2 mb-4"
+                                            style="padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 8px;">
+
+                                        <div style="display: flex; gap: 10px;">
+                                            <button class="btn btn-primary" style="flex: 2;"
+                                                id="send-receipt-btn">Generate Receipt</button>
+                                            <button class="btn btn-secondary" style="flex: 1;"
+                                                id="skip-receipt-btn">Skip</button>
+                                        </div>
+                                    </div>
+
+                                    <div id="sms-simulation" style="display: none; margin-top: 2rem;">
+                                        <p class="text-sm text-center text-muted mb-2">New Message Received</p>
+                                        <div class="sms-bubble">
+                                            <p>Thank you for visiting!<br>
+                                                Order ID: <span id="sms-order-id"></span><br>
+                                                Total: <span id="sms-total"></span><br><br>
+                                                Download receipt: <br>
+                                                <a href="#" id="sms-link"
+                                                    style="color: #60a5fa; text-decoration: underline;">www.resto.com/r/<span
+                                                        id="sms-link-id"></span></a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: CHEF (Kitchen Display System) -->
+                <div id="view-chef" class="view-panel">
+                    <div class="kds-dashboard">
+                        <div class="kds-columns">
+                            <div class="kds-column">
+                                <h3 class="kds-col-header new">New Orders</h3>
+                                <div class="ticket-list" id="kds-new-orders">
+                                    <p class="empty-state">No new orders</p>
+                                </div>
+                            </div>
+
+                            <div class="kds-column">
+                                <h3 class="kds-col-header prep">Preparing</h3>
+                                <div class="ticket-list" id="kds-prep-orders">
+                                    <p class="empty-state">No active prep</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 4: SERVER (Smartwatch/Dashboard Alerts) -->
+                <div id="view-server" class="view-panel">
+                    <div class="server-dashboard">
+                        <div class="alerts-container">
+                            <h3>Active Delivery Tasks</h3>
+                            <p class="text-muted mb-4">Orders that are ready from the kitchen to be served.</p>
+
+                            <div class="server-tasks-list" id="server-tasks">
+                                <p class="empty-state">No pending deliveries. Good job!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 5: CLEANER (Table Turnover) -->
+                <div id="view-cleaner" class="view-panel">
+                    <div class="cleaner-dashboard">
+                        <div class="alerts-container">
+                            <h3>Tables Needing Cleaning</h3>
+                            <p class="text-muted mb-4">Customers have left. Clean table to make it available again.</p>
+
+                            <div class="cleaner-tasks-list" id="cleaner-tasks">
+                                <p class="empty-state">All tables are clean!</p>
+                            </div>
+                        </div>
+
+                        <!-- Mini Floor Plan to see all statuses -->
+                        <div class="mt-8">
+                            <h4 class="mb-4">Floor Plan Status</h4>
+                            <div class="tables-grid small" id="floor-plan-status">
+                                <!-- JS mapped tables -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 6: ADMIN DASHBOARD (Live Metrics & Staff Performance) -->
+                <div id="view-admin" class="view-panel">
+                    <div class="admin-dashboard">
+                        <h2 class="mb-6">Live Restaurant Performance</h2>
+                        
+                        <!-- Top Metrics -->
+                        <div class="metrics-grid">
+                            <div class="metric-card rev">
+                                <div class="metric-icon"><i class="ph-bold ph-currency-inr"></i></div>
+                                <div class="metric-data">
+                                    <p class="m-label">Today's Revenue</p>
+                                    <h3 class="m-value" id="admin-revenue">₹0</h3>
+                                </div>
+                            </div>
+                            <div class="metric-card ord">
+                                <div class="metric-icon"><i class="ph-bold ph-receipt"></i></div>
+                                <div class="metric-data">
+                                    <p class="m-label">Total Orders Served</p>
+                                    <h3 class="m-value" id="admin-orders-count">0</h3>
+                                </div>
+                            </div>
+                            <div class="metric-card tab">
+                                <div class="metric-icon"><i class="ph-bold ph-armchair"></i></div>
+                                <div class="metric-data">
+                                    <p class="m-label">Active Tables</p>
+                                    <h3 class="m-value"><span id="admin-active-tables">0</span> / 16</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-sections-grid mt-8">
+                            <!-- Staff Performance -->
+                            <div class="admin-section staff-perf">
+                                <h3><i class="ph-bold ph-users"></i> Staff Performance</h3>
+                                <div class="staff-list mt-4">
+                                    <div class="staff-row">
+                                        <div class="s-info"><i class="ph-bold ph-cooking-pot"></i> Kitchen Team (Chef)</div>
+                                        <div class="s-score"><b><span id="perf-chef">0</span></b> orders prepped</div>
+                                    </div>
+                                    <div class="staff-row">
+                                        <div class="s-info"><i class="ph-bold ph-bell-ringing"></i> Service Team (Server)</div>
+                                        <div class="s-score"><b><span id="perf-server">0</span></b> tables served</div>
+                                    </div>
+                                    <div class="staff-row">
+                                        <div class="s-info"><i class="ph-bold ph-broom"></i> Hygiene Team (Cleaner)</div>
+                                        <div class="s-score"><b><span id="perf-cleaner">0</span></b> tables turned</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Transactions -->
+                            <div class="admin-section recent-trans">
+                                <h3><i class="ph-bold ph-list-numbers"></i> Recent Transactions</h3>
+                                <div class="trans-table-wrap mt-4">
+                                    <table class="trans-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Date & Time</th>
+                                                <th>Table</th>
+                                                <th>Customer No.</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-trans-tbody">
+                                            <!-- Dynamically filled -->
+                                        </tbody>
+                                    </table>
+                                    <p id="empty-trans" class="empty-state text-sm">No completed transactions yet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals / overlays if needed -->
+    <div class="overlay" id="story-overlay" style="display:none;">
+        <div class="story-modal">
+            <h3 id="story-title">Order Sent!</h3>
+            <p id="story-desc">The customer has sent their order. Now we switch to the Chef's view to see the ticket
+                arrive in the kitchen.</p>
+            <button class="btn btn-primary mt-4" id="story-next-btn">Switch to Chef View <i
+                    class="ph-bold ph-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='simulator.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Restaurant Automation System | Run Your Restaurant Stress-Free</title>
+    <meta name="description"
+        content="Complete contactless dine-in automation system. From table selection to payment — manage everything seamlessly in one smart system.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i class="ph-fill ph-circles-four"></i>
+                <span>SmartResto</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#features">Features</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#experience">Experience</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/simulator" class="btn btn-primary btn-sm">Book Demo</a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-content">
+            <a href="#how-it-works" class="mobile-link">How It Works</a>
+            <a href="#features" class="mobile-link">Features</a>
+            <a href="#benefits" class="mobile-link">Benefits</a>
+            <a href="#experience" class="mobile-link">Experience</a>
+            <a href="/simulator" class="btn btn-primary w-full text-center mt-4">Book Free Demo</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero pt-32 pb-20">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="trust-badge animate-fade-in-up" style="animation-delay: 0.1s;">
+                    <span class="pulse-dot"></span> Built for modern restaurants
+                </div>
+                <h1 class="hero-title animate-fade-in-up" style="animation-delay: 0.2s;">
+                    Automate Your Restaurant.<br>
+                    <span class="text-gradient">Serve Faster. Earn More.</span>
+                </h1>
+                <p class="hero-subtitle animate-fade-in-up" style="animation-delay: 0.3s;">
+                    From table selection to payment — manage everything seamlessly in one smart system. Say goodbye to
+                    chaos and errors.
+                </p>
+                <div class="hero-ctas animate-fade-in-up" style="animation-delay: 0.4s;">
+                    <a href="/simulator" class="btn btn-primary btn-lg">Book Free Demo <i
+                            class="ph ph-arrow-right"></i></a>
+                    <a href="#how-it-works" class="btn btn-secondary btn-lg">See How It Works <i
+                            class="ph ph-play-circle"></i></a>
+                </div>
+                <p class="hero-trust animate-fade-in-up" style="animation-delay: 0.5s;">
+                    <i class="ph-fill ph-star"></i>
+                    <i class="ph-fill ph-star"></i>
+                    <i class="ph-fill ph-star"></i>
+                    <i class="ph-fill ph-star"></i>
+                    <i class="ph-fill ph-star"></i>
+                    Loved by 500+ restaurants wanting speed, control, and growth.
+                </p>
+            </div>
+
+            <div class="hero-visual animate-slide-in-right" style="animation-delay: 0.3s;">
+                <!-- CSS-based Dashboard Mockup instead of AI image (due to api constraints) -->
+                <div class="mockup-dashboard">
+                    <div class="mockup-header">
+                        <div class="mockup-dots"><span></span><span></span><span></span></div>
+                        <div class="mockup-title">SmartResto Admin</div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-sidebar">
+                            <div class="m-item active"></div>
+                            <div class="m-item"></div>
+                            <div class="m-item"></div>
+                            <div class="m-item"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="m-stats">
+                                <div class="m-stat-card">
+                                    <div class="m-val green"></div>
+                                    <div class="m-lbl"></div>
+                                </div>
+                                <div class="m-stat-card">
+                                    <div class="m-val blue"></div>
+                                    <div class="m-lbl"></div>
+                                </div>
+                                <div class="m-stat-card">
+                                    <div class="m-val"></div>
+                                    <div class="m-lbl"></div>
+                                </div>
+                            </div>
+                            <div class="m-chart">
+                                <div class="m-bar h-60"></div>
+                                <div class="m-bar h-40"></div>
+                                <div class="m-bar h-80"></div>
+                                <div class="m-bar h-100"></div>
+                                <div class="m-bar h-70"></div>
+                                <div class="m-bar h-50"></div>
+                            </div>
+                            <div class="m-tables">
+                                <div class="m-table-item occupied">Table 1</div>
+                                <div class="m-table-item occupied">Table 2</div>
+                                <div class="m-table-item free">Table 3</div>
+                                <div class="m-table-item reserved">Table 4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Element: Tablet Order -->
+                <div class="mockup-floating animate-float">
+                    <div class="m-float-header">New Order - Tbl 2</div>
+                    <div class="m-float-body">
+                        <div class="m-order-item"></div>
+                        <div class="m-order-item"></div>
+                        <div class="btn btn-primary btn-sm w-full"
+                            style="padding: 0.5rem; border-radius: 4px; border:none; margin-top: 10px; font-size: 10px;">
+                            Send to Kitchen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem bg-soft section-padding">
+        <div class="container text-center">
+            <h2 class="section-title reveal-up">The Dine-in Chaos You Know</h2>
+            <p class="section-subtitle reveal-up delay-100">Running a restaurant shouldn't mean constantly putting out
+                fires.</p>
+
+            <div class="problem-grid mt-12">
+                <div class="problem-card reveal-up delay-200">
+                    <div class="problem-icon"><i class="ph ph-hourglass-high"></i></div>
+                    <h3>Slow service & delays</h3>
+                    <p>Customers left waiting for menus, servers, and bills, leading to negative reviews.</p>
+                </div>
+                <div class="problem-card reveal-up delay-300">
+                    <div class="problem-icon"><i class="ph ph-warning-circle"></i></div>
+                    <h3>Order confusion</h3>
+                    <p>Miscommunication between servers and kitchen leading to wrong or missed items.</p>
+                </div>
+                <div class="problem-card reveal-up delay-400">
+                    <div class="problem-icon"><i class="ph ph-receipt"></i></div>
+                    <h3>Manual billing errors</h3>
+                    <p>Calculations, split bills, and delayed payments slowing down table turnover.</p>
+                </div>
+                <div class="problem-card reveal-up delay-500">
+                    <div class="problem-icon"><i class="ph ph-eye-slash"></i></div>
+                    <h3>No real-time visibility</h3>
+                    <p>Managers flying blind with no live data on table statuses or kitchen load.</p>
+                </div>
+            </div>
+
+            <div class="transition-banner reveal-up mt-16 text-center">
+                <h3>Your restaurant deserves better.</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution section-padding pattern-bg text-white">
+        <div class="container text-center text-light">
+            <h2 class="section-title text-white reveal-up">One system. Total control.</h2>
+            <p class="section-subtitle" style="color: #cbd5e1; max-width: 700px; margin: 0 auto;">Digitize your entire
+                restaurant workflow — from customer entry to payment — with zero friction. Connect your customers,
+                kitchen, servers, and management instantly.</p>
+        </div>
+    </section>
+
+    <!-- How It Works (Core Flow) -->
+    <section id="how-it-works" class="flow section-padding">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2 class="section-title reveal-up">A Seamless Flow</h2>
+                <p class="section-subtitle reveal-up delay-100">Watch how every step is automated for maximum
+                    efficiency.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"><i class="ph ph-users"></i></div>
+                    <div class="timeline-content">
+                        <h3>1. Select Members</h3>
+                        <p>Customer arrives and easily inputs party size into the self-service kiosk or host app.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"><i class="ph ph-armchair"></i></div>
+                    <div class="timeline-content">
+                        <h3>2. Choose Table</h3>
+                        <p>Live inventory automatically assigns or lets them pick an available, clean table.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"><i class="ph ph-device-tablet"></i></div>
+                    <div class="timeline-content">
+                        <h3>3. Order via Tablet</h3>
+                        <p>Browsing a digital menu with rich imagery, customers easily add items and special
+                            instructions directly at the table.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"><i class="ph ph-cooking-pot"></i></div>
+                    <div class="timeline-content">
+                        <h3>4. Kitchen Prepares</h3>
+                        <p>Orders instantly ping the Kitchen Display System (KDS), prioritized and clearly visible
+                            without lost paper tickets.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"><i class="ph ph-bell-ringing"></i></div>
+                    <div class="timeline-content">
+                        <h3>5. Server Delivers</h3>
+                        <p>Servers get instant smart-watch or phone alerts the second food is ready, ensuring hot and
+                            fast delivery.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"><i class="ph ph-qr-code"></i></div>
+                    <div class="timeline-content">
+                        <h3>6. Scan & Pay</h3>
+                        <p>Customer tracks order live and pays instantly via QR/UPI right from their table. Digital
+                            receipt sent via SMS.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features section-padding bg-soft">
+        <div class="container">
+            <div class="text-center mb-16">
+                <h2 class="section-title reveal-up">Everything You Need to Scale</h2>
+                <p class="section-subtitle reveal-up delay-100">Powerful modules that replace 5 different tools with one
+                    unified platform.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal-up">
+                    <div class="feature-icon"><i class="ph ph-chair"></i></div>
+                    <h3>Smart Table Management</h3>
+                    <ul class="feature-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Real-time table availability</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Capacity-based filtering</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Instant status updates</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up delay-100">
+                    <div class="feature-icon"><i class="ph ph-tablet"></i></div>
+                    <h3>Tablet Ordering System</h3>
+                    <ul class="feature-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Digital menu with deep categories</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Special instructions support</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Frictionless ordering cart</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up delay-200">
+                    <div class="feature-icon"><i class="ph ph-monitor-play"></i></div>
+                    <h3>Kitchen Display System (KDS)</h3>
+                    <ul class="feature-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Real-time order flow & timing</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Smart order prioritization</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Status updates (Prep → Ready)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up">
+                    <div class="feature-icon"><i class="ph ph-bell"></i></div>
+                    <h3>Server Notifications</h3>
+                    <ul class="feature-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Instant alerts when order is ready</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Accurate table routing logistics</li>
+                        <li><i class="ph-bold ph-check text-green"></i> "Call Server" customer feature</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up delay-100">
+                    <div class="feature-icon"><i class="ph ph-wallet"></i></div>
+                    <h3>Smart Billing & Payments</h3>
+                    <ul class="feature-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Auto bill generation</li>
+                        <li><i class="ph-bold ph-check text-green"></i> QR-based UPI & instant payments</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Automated SMS receipt system</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up delay-200">
+                    <div class="feature-icon"><i class="ph ph-chart-line-up"></i></div>
+                    <h3>Admin Dashboard</h3>
+                    <ul class="feature-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Live menu & pricing control</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Deep revenue & staff analytics</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Active operational monitoring</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal-up">
+                <a href="/simulator" class="btn btn-primary">Book Demo to See All Features</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="benefits section-padding text-white" style="background-color: var(--navy-dark);">
+        <div class="container">
+            <h2 class="section-title text-center text-white mb-16 reveal-up">The Real Impact on Your Business</h2>
+
+            <div class="benefits-grid">
+                <div class="benefit-item reveal-up">
+                    <div class="b-icon text-accent"><i class="ph-fill ph-rocket"></i></div>
+                    <div class="b-text">
+                        <h3>3x Faster Turnaround</h3>
+                        <p>Serve more customers per day with optimized efficiency.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal-up delay-100">
+                    <div class="b-icon text-green"><i class="ph-fill ph-trend-up"></i></div>
+                    <div class="b-text">
+                        <h3>30% Revenue Increase</h3>
+                        <p>Eliminate walk-aways and increase up-sells via tablet ordering.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal-up delay-200">
+                    <div class="b-icon text-red" style="color: #ef4444;"><i class="ph-fill ph-x-circle"></i></div>
+                    <div class="b-text">
+                        <h3>Zero Human Errors</h3>
+                        <p>What the customer taps is exactly what the kitchen cooks.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal-up delay-300">
+                    <div class="b-icon text-accent"><i class="ph-fill ph-timer"></i></div>
+                    <div class="b-text">
+                        <h3>Reduce Wait Times</h3>
+                        <p>Smooth kitchen flow means food comes out hot and fast.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal-up delay-400">
+                    <div class="b-icon text-green"><i class="ph-fill ph-smiley"></i></div>
+                    <div class="b-text">
+                        <h3>Happier Customers</h3>
+                        <p>A friction-less experience encourages 5-star reviews.</p>
+                    </div>
+                </div>
+                <div class="benefit-item reveal-up delay-500">
+                    <div class="b-icon text-accent"><i class="ph-fill ph-chart-bar"></i></div>
+                    <div class="b-text">
+                        <h3>Full Visibility</h3>
+                        <p>Track every penny and performance metric from anywhere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Before/After) -->
+    <section id="experience" class="experience section-padding">
+        <div class="container text-center">
+            <h2 class="section-title reveal-up">The Transformation</h2>
+            <p class="section-subtitle reveal-up delay-100 mb-12">See how SmartResto eliminates the traditional dining
+                hurdles.</p>
+
+            <div class="ba-container reveal-up delay-200">
+                <div class="ba-card before">
+                    <h3>Before (Traditional)</h3>
+                    <ul class="ba-list">
+                        <li><i class="ph-bold ph-x text-red"></i> Staff running around taking orders on paper</li>
+                        <li><i class="ph-bold ph-x text-red"></i> Waiting 10+ mins just for the menu</li>
+                        <li><i class="ph-bold ph-x text-red"></i> Kitchen misreading handwriting on tickets</li>
+                        <li><i class="ph-bold ph-x text-red"></i> Waiting another 15 mins to settle the bill</li>
+                        <li><i class="ph-bold ph-x text-red"></i> Zero data on table turnover times</li>
+                    </ul>
+                </div>
+
+                <div class="ba-divider">
+                    <i class="ph-bold ph-arrow-right"></i>
+                </div>
+
+                <div class="ba-card after">
+                    <h3>After (SmartResto)</h3>
+                    <ul class="ba-list">
+                        <li><i class="ph-bold ph-check text-green"></i> Customers sit and order instantly via tablet
+                        </li>
+                        <li><i class="ph-bold ph-check text-green"></i> Crystal clear digital tickets routed to KDS</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Servers only move when food is ready</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Instant QR checkout at the table</li>
+                        <li><i class="ph-bold ph-check text-green"></i> Complete real-time dashboard analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo section-padding pattern-bg text-white">
+        <div class="container text-center">
+            <h2 class="section-title text-white reveal-up">See It Live in Action</h2>
+            <p class="section-subtitle mb-8 reveal-up delay-100"
+                style="color: #cbd5e1; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Book a personalized demo and experience how your restaurant can run on autopilot with SmartResto.
+            </p>
+            <div class="demo-actions reveal-up delay-200">
+                <a href="#" class="btn btn-primary btn-lg">Book Free Demo</a>
+                <a href="#" class="btn btn-secondary btn-lg"
+                    style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">Talk to an
+                    Expert</a>
+            </div>
+            <p class="mt-6 text-sm reveal-up delay-300" style="color: #94a3b8;">No credit card required. Fast 15-minute
+                setup.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq section-padding bg-soft">
+        <div class="container">
+            <h2 class="section-title text-center mb-12 reveal-up">Frequently Asked Questions</h2>
+
+            <div class="faq-container reveal-up delay-100">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is hardware required?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We provide the core software that runs smoothly on standard Android/iOS tablets and any
+                            modern web browser for the admin/KDS screens. We can also provide a full hardware bundle
+                            including robust tablets and mounts if you prefer a complete package.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I use my existing tables?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. You do not need smart tables. Our tablet stands can be placed on your existing
+                            tables, or you can opt for the QR-code only approach securely stickered to your current
+                            setup.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Does it support UPI payments?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. The system automatically generates a dynamic QR-based UPI payment gateway for every
+                            specific order, instantly reconciling the payment at your end without manual verification.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is it easy for staff to use?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>SmartResto is designed with a minimal learning curve. The interface is intuitive, resembling
+                            premium consumer apps, ensuring your servers and kitchen staff can start using it
+                            effectively on day one.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo text-white">
+                        <i class="ph-fill ph-circles-four"></i>
+                        <span>SmartResto</span>
+                    </a>
+                    <p class="mt-4" style="color: #94a3b8; max-width: 250px;">
+                        The ultimate smart restaurant automation system. Built for speed, control, and revenue growth.
+                    </p>
+                    <div class="social-links mt-6">
+                        <a href="#"><i class="ph ph-twitter-logo"></i></a>
+                        <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#benefits">Analytics</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-cta">
+                    <h4>Ready to transform?</h4>
+                    <p class="mb-4 text-sm" style="color: #94a3b8;">Join hundreds of modern restaurants automating their
+                        workflow today.</p>
+                    <a href="/simulator" class="btn btn-primary w-full text-center">Book Demo</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom mt-12 pt-6 border-t"
+                style="border-color: rgba(255,255,255,0.1); text-align: center; color: #64748b; font-size: 0.875rem;">
+                <p>&copy; 2026 SmartResto Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
